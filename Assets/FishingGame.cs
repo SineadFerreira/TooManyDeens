@@ -1,5 +1,6 @@
 using System.Collections;
 using System.Collections.Generic;
+using TMPro;
 using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.UI;
@@ -45,11 +46,16 @@ public class FishingGame : MonoBehaviour
 
     private void OnTriggerEnter(Collider other)
     {
+        if (!other.CompareTag("Player")) return;
+
         _leftclick.SetActive(true);
+        _leftclick.GetComponentInChildren<TextMeshProUGUI>().text = "Start Fishing";
         canfish = true;
     }
     private void OnTriggerExit(Collider other)
     {
+        if (!other.CompareTag("Player")) return;
+
         _leftclick.SetActive(false);
         canfish=false;
         _fishbar.SetActive(false);

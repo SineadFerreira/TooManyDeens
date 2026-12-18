@@ -75,7 +75,7 @@ public class Degutter : MonoBehaviour, Iinteract
     {
         while (Input.GetMouseButton(0))
         {
-            if(_inventory.getfish() >= loadStrength)
+            if(_inventory.getfish() >= loadStrength && _inventory.getfish() > 0)
             {
                 for(int x = 0; x < loadStrength; x++)
                 {
@@ -105,6 +105,10 @@ public class Degutter : MonoBehaviour, Iinteract
                 _inventory.removefish(y); //REMOVE ALL FISH
                 degutterStorage += y; //add to degutter
                 yield return new WaitForSeconds(secs);
+            }
+            else
+            {
+                yield return null;
             }
 
         }

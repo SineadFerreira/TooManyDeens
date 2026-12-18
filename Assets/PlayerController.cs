@@ -15,6 +15,9 @@ public class PlayerController : MonoBehaviour
     private Vector3 _movementDirection;
     private float _pitch;
 
+    public bool canMove = true;
+    public bool freeMouse = false;
+
     private void Awake()
     {
         _characterController = GetComponent<CharacterController>();
@@ -26,18 +29,21 @@ public class PlayerController : MonoBehaviour
 
     private void Update()
     {
-        float mouseX = Input.GetAxis("Mouse X") * _mouseSensitivity;
-        float mouseY = Input.GetAxis("Mouse Y") * _mouseSensitivity;
+        if(canMove)
+        {
+            float mouseX = Input.GetAxis("Mouse X") * _mouseSensitivity;
+            float mouseY = Input.GetAxis("Mouse Y") * _mouseSensitivity;
 
-        transform.Rotate(Vector3.up * mouseX);
+            transform.Rotate(Vector3.up * mouseX);
 
-        _pitch = Mathf.Clamp(_pitch - mouseY, -85f, 85f);
-        playerCam.transform.localRotation = Quaternion.Euler(_pitch, 0f, 0f);
+            _pitch = Mathf.Clamp(_pitch - mouseY, -85f, 85f);
+            playerCam.transform.localRotation = Quaternion.Euler(_pitch, 0f, 0f);
 
-        // movement relative to where the player faces
-        _movementDirection = (transform.forward * Input.GetAxisRaw("Vertical")
-                            + transform.right * Input.GetAxisRaw("Horizontal")).normalized;
-
+            // movement relative to where the player faces
+            _movementDirection = (transform.forward * Input.GetAxisRaw("Vertical")
+                                + transform.right * Input.GetAxisRaw("Horizontal")).normalized;
+   
+        }
         // escape to free cursor
         if (Input.GetKeyDown(KeyCode.Escape))
         {
@@ -45,7 +51,7 @@ public class PlayerController : MonoBehaviour
             Cursor.visible = true;
         }
         //click back in
-        if(Input.GetMouseButtonDown(0) && Cursor.lockState == CursorLockMode.None )
+        if (Input.GetMouseButtonDown(0) && Cursor.lockState == CursorLockMode.None && freeMouse == false)
         {
             Cursor.lockState = CursorLockMode.Locked;
             Cursor.visible = false;
@@ -60,13 +66,14 @@ public class PlayerController : MonoBehaviour
             // ray hits any collider 
             if (Physics.Raycast(ray, out hit))
             {
-                if(hit.collider.gameObject.TryGetComponent<Iinteract>(out var interactable))
+                if (hit.collider.gameObject.TryGetComponent<Iinteract>(out var interactable))
                 {
                     interactable.interact();
                 }
 
             }
         }
+
     }
 
     private void LateUpdate()
