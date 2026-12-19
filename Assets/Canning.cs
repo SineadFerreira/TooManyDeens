@@ -1,6 +1,7 @@
 using System.Collections;
 using System.Collections.Generic;
 using TMPro;
+using Unity.VisualScripting.Antlr3.Runtime.Misc;
 using UnityEngine;
 
 public class Canning : MonoBehaviour
@@ -12,12 +13,15 @@ public class Canning : MonoBehaviour
     [SerializeField] private PlayerController pController;
     [SerializeField] private GameObject cameraPos;
 
+
     Vector3 originalPos;
     Quaternion originalRotation;
 
     // Start is called before the first frame update
     void Start()
     {
+     
+
         _leftclick = GameObject.Find("LeftClick");
         _rightclick = GameObject.Find("RightClick");
         _rightclick.SetActive(false);

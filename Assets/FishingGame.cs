@@ -7,6 +7,8 @@ using UnityEngine.UI;
 
 public class FishingGame : MonoBehaviour
 {
+    [SerializeField] private Animator animator; //animate fish bar
+
 
     [SerializeField] private Inventory  _inventory;
     [SerializeField] private GameObject _fishgame;
@@ -77,6 +79,7 @@ public class FishingGame : MonoBehaviour
 
             if (Input.GetMouseButtonDown(0))
             {
+                animator.SetTrigger("Click");
                 x += 10;
                 _frontBar.rectTransform.sizeDelta = new Vector2(x, 100);
             }

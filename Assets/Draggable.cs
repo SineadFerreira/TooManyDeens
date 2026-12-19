@@ -1,21 +1,23 @@
-using System.Collections;
-using System.Collections.Generic;
-using TMPro;
 using UnityEngine;
 
 public class Draggable : MonoBehaviour
 {
     private Vector3 mOffset;
     private float mZCoord;
-   // private Vector3 mouseVelocity;
+    // private Vector3 mouseVelocity;
 
     //private Vector3 lastMousePosition;
 
+    public bool snap = false;
+
     private void OnMouseDown()
     {
-        mZCoord = Camera.main.WorldToScreenPoint(gameObject.transform.position).z; //z coord of parent object
-        mOffset = gameObject.transform.position - GetMoiseWorldPos(); // screen pos to world pos
+        if (snap == false) //so fish can snap into inventory spaces
+        {
+            mZCoord = Camera.main.WorldToScreenPoint(gameObject.transform.position).z; //z coord of parent object
+            mOffset = gameObject.transform.position - GetMoiseWorldPos(); // screen pos to world pos
 
+        }
         //lastMousePosition = Input.mousePosition; //initialise first pos
 
     }
@@ -30,8 +32,11 @@ public class Draggable : MonoBehaviour
 
     private void OnMouseDrag()
     {
-        transform.position = GetMoiseWorldPos() + mOffset;
+        if (snap == false)
+        {
+            transform.position = GetMoiseWorldPos() + mOffset;
 
+        }
         /*if (Time.deltaTime > 0f) //no divide by 0 
         {
             mouseVelocity = (Input.mousePosition - lastMousePosition) / Time.deltaTime; //calc mouse velocity
